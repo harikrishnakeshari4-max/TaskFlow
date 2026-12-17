@@ -1,0 +1,69 @@
+/* Minimal layout overrides on top of Bootstrap 5 */
+:root {
+  --bs-primary: #5b52d6;
+  --bs-primary-rgb: 91, 82, 214;
+}
+
+.btn-primary {
+  --bs-btn-bg: #5b52d6;
+  --bs-btn-border-color: #5b52d6;
+  --bs-btn-hover-bg: #4b43bc;
+  --bs-btn-hover-border-color: #4b43bc;
+  --bs-btn-active-bg: #433ba9;
+  --bs-btn-active-border-color: #433ba9;
+}
+
+.app-sidebar {
+  width: 250px;
+  flex-shrink: 0;
+}
+
+@media (min-width: 992px) {
+  .app-sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+  }
+}
+
+.app-container {
+  max-width: 1360px;
+}
+
+.sidebar-heading {
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+}
+
+.sidebar-link:hover {
+  color: #fff !important;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.brand-badge {
+  width: 34px;
+  height: 34px;
+  background-color: #5b52d6;
+  color: #fff;
+}
+
+.user-avatar {
+  width: 36px;
+  height: 36px;
+}
+
+.user-email {
+  font-size: 0.75rem;
+}
+
+.stat-badge {
+  width: 40px;
+  height: 40px;
+}
+
+.task-toggle-btn {
+  width: 24px;
+  height: 24px;
+  line-height: 1;
+  font-size: 0.75rem;
+}
