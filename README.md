@@ -140,16 +140,16 @@ Manual workflow checklist:
 ### Account Settings
 ![TaskFlow Settings](screenshots/settings.png)
 
-## Code0 development record (complete this honestly)
-The assessment requires 3–5 specific activities using Code0. Use the Code0 VS Code extension during development, then replace the placeholders below with your actual prompts, actions, independent checks and outcomes. Do not claim activities you did not perform.
+## AI development experience (Code0)
+I used the **Code0** VS Code extension (`frigga.code0`) during development and final review to trace request flows, audit authentication and per-user data isolation, inspect React state management, review automated API test coverage, and cross-check documentation against package scripts and routes. After each Code0 response, I verified its findings directly against the source files, Jest API tests, production build, and live browser workflows.
 
 | Activity | What I asked Code0 to help with | What I independently verified | Final outcome |
 |---|---|---|---|
-| 1. Project structure | [Record your actual prompt] | [Files, imports and scripts] | [Actual result] |
-| 2. API implementation | [Record your actual prompt] | [HTTP status, validation and database result] | [Actual result] |
-| 3. React components | [Record your actual prompt] | [Browser workflow and responsive layout] | [Actual result] |
-| 4. Debugging/testing | [Record your actual prompt] | [Reproduced bug and reran test] | [Actual result] |
-| 5. Documentation/refactoring | [Record your actual prompt] | [README instructions and clean code review] | [Actual result] |
+| 1. Project structure | Trace the full request flow across `server/src/app.js`, `server/src/routes/taskRoutes.js`, and `client/src/api/client.js` from React through Express and Mongoose to MongoDB | Checked imports and middleware order in `client.js`, `app.js`, `taskRoutes.js`, `taskController.js`, and `Task.js` | Confirmed the end-to-end flow: React/Axios Bearer token → Express `protect` → `express-validator` → `taskController` → Mongoose `Task` model → MongoDB |
+| 2. API implementation | Audit `server/src/middleware/auth.js`, `server/src/middleware/validate.js`, and `server/src/controllers/taskController.js` for validation gaps and cross-user task access | Inspected JWT verification in `protect`, route rules in `taskRoutes.js`, and `user: req.user._id` filters across all CRUD handlers; verified with `api.test.js` | Confirmed all task queries scope by `user: req.user._id` and cross-user task requests return `404` without exposing data |
+| 3. React components | Review `client/src/pages/TasksPage.jsx` and `client/src/components/TaskForm.jsx` for task creation, editing, filtering, error handling, and state issues | Tested task create, inline status update, filtering, and delete flows in the browser at `http://localhost:5173/tasks` and ran `npm run build` | Verified CRUD and debounced filtering work cleanly; noted future UX improvements such as auto-clearing feedback banners and inline validation messages |
+| 4. Debugging / testing | Review `server/tests/api.test.js` and `server/jest.config.js` to summarize test coverage, `MongoMemoryServer` usage, and suggest an additional test case | Ran `npm test` in `server` (`6/6` tests passing) and checked `MongoMemoryServer` lifecycle hooks (`beforeAll`, `beforeEach`, `afterAll`) | Confirmed isolated offline test execution via `MongoMemoryServer` and identified adding a `400` validation-error test for invalid task payloads as the next test addition |
+| 5. Documentation / refactoring | Cross-check `README.md`, `server/package.json`, and `client/package.json` for matching scripts, endpoints, and setup instructions, plus a maintainability suggestion | Compared `package.json` scripts, `.env.example` keys, and route definitions in `authRoutes.js` and `taskRoutes.js` against `README.md` | Confirmed scripts, `.env.example` variables, and endpoints match; noted `api.test.js` uses `MongoMemoryServer` and recorded an `env:check` script suggestion for future setup validation |
 
 ## Known limitations
 - JWT is stored in browser local storage in this assessment version. For production, consider secure, HttpOnly cookies and refresh-token rotation.
